@@ -1,0 +1,36 @@
+ĐƯA LÊN RENDER, LƯU TÀI LIỆU LÂU DÀI BẰNG NEON
+
+A. Tạo kho tài liệu (Neon)
+1. Vào neon.com, đăng ký, tạo một Project (gói Free).
+2. Bấm Connect, chép chuỗi kết nối dạng postgresql://...  (giữ kín, ai có chuỗi này là sửa được kho).
+
+B. Lấy khoá Gemini
+3. Vào aistudio.google.com, tạo API key. Nhiều người hỏi thì bật thanh toán (Billing).
+
+C. Cập nhật mã
+4. Trên GitHub (kho Private): thay app.py, requirements.txt, HUONG-DAN.txt bằng bản mới.
+   Giữ nguyên quytac.txt và thư mục static.
+5. Render > dịch vụ của bạn > Environment, đặt:
+   DATABASE_URL   = chuỗi kết nối Neon
+   GEMINI_API_KEY = khoá Gemini   (không dùng OPENAI_API_KEY)
+   ADMIN_PASSWORD = mật khẩu mới, dài (bắt buộc)
+   ADMIN_USER     = tên đăng nhập
+   SECRET_KEY     = một chuỗi ngẫu nhiên dài
+   HTTPS          = 1
+   TRUST_PROXY    = 1
+6. Manual Deploy > Deploy latest commit.
+7. Đăng nhập Admin, nạp lại tài liệu (một lần).
+
+D. Kiểm tra
+8. Trên Render bấm Manual Deploy lần nữa, đăng nhập lại: tài liệu còn là đạt.
+
+GHI CHÚ
+- Gói Render Free ngủ sau 15 phút không dùng, người hỏi đầu tiên chờ khoảng 1 phút.
+  Muốn chạy liên tục thì dùng gói trả phí (từ khoảng 7 USD/tháng).
+- Chỉ nạp văn bản công khai. Không nạp tài liệu mật, nội bộ, dữ liệu cá nhân.
+
+CHẠY HOÀN TOÀN MIỄN PHÍ
+- Tải cả thư mục static (có index.html mới) lên GitHub.
+- Render chọn gói Free, Neon gói Free, Gemini không bật thanh toán.
+- Thêm biến MODEL = gemini-3.5-flash-lite
+- Người dân mở link .onrender.com là hỏi được, không cần đăng nhập.
